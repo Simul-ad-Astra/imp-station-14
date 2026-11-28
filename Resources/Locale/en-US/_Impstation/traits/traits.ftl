@@ -135,3 +135,6 @@ trait-hemorrhage-desc = You lose more blood while bleeding.
 trait-hungry-name = Hungry
 trait-hungry-desc = You skipped breakfast and will get hungry 5x faster than the average humanoid.
                        Incompatible with Kodepiia.
+
+trait-chronic-illness-name = Placeholder Name Chronic
+trait-chronic-illness-desc = This is a Placeholder for the description of the Chronic Illness trait. Take pills or you die!!!!!!!!

@@ -181,3 +181,13 @@
   components:
   - type: HungryTrait
   cost: -1
+
+- type: trait
+  id: ChronicIllness
+  name: trait-chronic-illness-name
+  description: trait-chronic-illness-desc
+  # traitGear: some bottle of pills
+  category: Traits
+  components:
+  # placeholder
+  cost: -5

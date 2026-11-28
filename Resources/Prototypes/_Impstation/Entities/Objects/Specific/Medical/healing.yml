@@ -390,6 +390,44 @@
             range: 3, 3
           tableId: RandomUnsafePyschPillTable
 
+# Misc Pills
+
+- type: entity
+  name: pill
+  suffix: Placeholder, 10u #maybe change this later
+  parent: Pill
+  id: PillChronicIllnessStarting #change this
+  components:
+  - type: Pill
+    pillType: 21 #look at the types of pills availible
+  - type: Sprite
+    state: pill22 #same as above
+  - type: Label
+    currentLabel: placeholder 10u #change this
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: Happiness #change these
+          Quantity: 10
+
+- type: entity
+  name: pill canister #maybe change this
+  parent: PillCanister
+  id: PillCanisterChronicIllnessStarting #change this
+  suffix: Chronic Illness Starting Gear
+  description: Placeholder. #change this or get rid of it
+  components:
+  - type: Label
+    currentLabel: placeholder 10u #change this
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:AllSelector
+        children:
+        - id: PillChronicIllnessStarting #make this match above
+          amount: 10 #figure out a good number for this
+
 # Topicals
 
 - type: entity
