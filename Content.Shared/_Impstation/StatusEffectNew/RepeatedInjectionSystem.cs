@@ -40,14 +40,12 @@ public sealed class RepeatedInjectionSystem : EntitySystem
         var query = EntityQueryEnumerator<RepeatedInjectionStatusEffectComponent, StatusEffectComponent>(); // grab all entities with the component
         while (query.MoveNext(out var statusEnt, out var repeatedInject, out var statusComp)) // iterate over each entity
         {
-            if (statusComp.AppliedTo == null) // if the status effect isn't applied to anything
+            if (repeatedInject.NextInjectionTime > _timing.CurTime) // if the current time has not met the timer:
             {
-                repeatedInject.NextInjectionTime = _timing.CurTime + repeatedInject.TimeBetweenInjections; // update the timer with the new time
-                Dirty(statusEnt, repeatedInject); // send the client the updated field
                 continue; // skip this entity
             }
 
-            if (repeatedInject.NextInjectionTime > _timing.CurTime) // only move on if enough time has passed
+            if (statusComp.AppliedTo == null) // if the status effect isn't applied to anything:
             {
                 repeatedInject.NextInjectionTime = _timing.CurTime + repeatedInject.TimeBetweenInjections; // update the timer with the new time
                 Dirty(statusEnt, repeatedInject); // send the client the updated field
@@ -75,7 +73,7 @@ public sealed class RepeatedInjectionSystem : EntitySystem
                 continue; // skip this entity
             }
 
-            if (_mobState.IsCritical(statusComp.AppliedTo.Value) && !repeatedInject.WorksWhileDead) // if the target is crit and WorksWhileCrit is set to False
+            if (_mobState.IsCritical(statusComp.AppliedTo.Value) && !repeatedInject.WorksWhileCrit) // if the target is crit and WorksWhileCrit is set to False
             {
                 repeatedInject.NextInjectionTime = _timing.CurTime + repeatedInject.TimeBetweenInjections; // update the timer with the new time
                 Dirty(statusEnt, repeatedInject); // send the client the updated field
