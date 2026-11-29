@@ -23,9 +23,24 @@ public sealed partial class RepeatedInjectionStatusEffectComponent : Component
 
     /// <summary>
     ///     The amount of reagent to be injected.
+    ///     Defaults to 5u
     /// </summary>
     [DataField, AutoNetworkedField]
-    public FixedPoint2 Amount = 25;
+    public FixedPoint2 Amount = 5;
+
+    /// <summary>
+    ///     If the injections should continue while the entity is at Critical health.
+    ///     Defaults to True.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Boolean WorksWhileCrit = true;
+
+    /// <summary>
+    ///     If the injections should continue while the entity is dead.
+    ///     Defaults to True.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public Boolean WorksWhileDead = true;
 
     /// <summary>
     /// The time between injections of the reagent.
@@ -39,4 +54,6 @@ public sealed partial class RepeatedInjectionStatusEffectComponent : Component
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     [AutoNetworkedField, AutoPausedField]
     public TimeSpan NextInjectionTime = TimeSpan.Zero;
+
+
 }
