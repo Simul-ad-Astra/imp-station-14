@@ -415,7 +415,7 @@
 - type: entity
   name: pill canister #maybe change this
   parent: PillCanister
-  id: PillCanisterChronicIllnessStarting #change this
+  id: PillCanisterTraitChronicIllness #change this
   suffix: Chronic Illness Starting Gear
   description: Placeholder. #change this or get rid of it
   components:

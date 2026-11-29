@@ -186,8 +186,10 @@
   id: ChronicIllness
   name: trait-chronic-illness-name
   description: trait-chronic-illness-desc
-  # traitGear: some bottle of pills
+  traitGear: PillCanisterTraitChronicIllness
   category: Traits
-  components:
-  # placeholder
+- !type:ApplyStatusEffectSpecial
+  statusEffects:
+    - StatusEffect #change this
+  # components: #idk if it'll apply any components at all. delete this line if not.
   cost: -5
