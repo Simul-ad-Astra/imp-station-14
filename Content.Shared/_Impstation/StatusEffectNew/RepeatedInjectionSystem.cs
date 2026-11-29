@@ -1,10 +1,51 @@
+using Content.Shared._Impstation.StatusEffectNew.Components;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Timing;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Components;
+using Content.Shared.Body.Components;
 
 namespace Content.Shared._Impstation.StatusEffectNew;
 
+// <summary>
+// Repeatedly injects entities with a certain reagent after set amount of time
+// </summary>
 public abstract class RepeatedInjectionSystem : EntitySystem
 {
-    // do stuff
+    [Dependency] private readonly StatusEffectsSystem _statusEffects = default!; // for status effect
+    [Dependency] private readonly IGameTiming _timing = default!; // for the timing in between injections
+    [Dependency] private readonly SharedSolutionContainerSystem _solutionContainer = default!; // for the bloodstream solution container of the entity
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        SubscribeLocalEvent<RepeatedInjectionStatusEffectComponent, MapInitEvent>(OnMapInit);
+    }
+
+    private void OnMapInit(Entity<RepeatedInjectionStatusEffectComponent> ent, ref MapInitEvent args)
+    {
+        ent.Comp.NextInjectionTime = _timing.CurTime + ent.Comp.TimeBetweenInjections; // set the timing for the first injection after mapInit
+        DirtyField(ent, ent.Comp, nameof(ent.Comp.NextInjectionTime)); // sends the client the updated field
+    } // god I don't know what I'm doing lmao
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        var query = EntityQueryEnumerator<RepeatedInjectionStatusEffectComponent>(); // grab all entities with the component
+        while (query.MoveNext(out var uid, out var repeatedInject)) // iterate over each entity
+        {
+            if (!TryComp<BloodstreamComponent>(uid, out var bloodstreamComp)) // grab the entity's bloodstream comp, if it doesn't have it:
+                continue; // skip this entity
+
+            if (!_solutionContainer.TryGetInjectableSolution(uid, out var injectableSolutionComp, out var injectSolution)) // get the entity's solution to be injected into, if it doesn't have one:
+                continue; // skip this entity. this should never trigger if the entity has a bloodstream I think
+
+            Solution inject = new([new(repeatedInject.ReagentId, repeatedInject.Amount)]);
+
+            _solutionContainer.Inject(uid, injectableSolutionComp.Value, inject);
+        }
+    }
 }

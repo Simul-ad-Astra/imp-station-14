@@ -8,7 +8,7 @@ using Content.Shared.FixedPoint;
 namespace Content.Shared._Impstation.StatusEffectNew.Components;
 
 /// <summary>
-/// Status Effect that injects the entity with a reagent after a set amount of time.
+/// Status Effect that repeatedly injects the entity with a certain reagent after a set amount of time.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState(fieldDeltas: true), AutoGenerateComponentPause]
@@ -25,7 +25,7 @@ public sealed partial class RepeatedInjectionStatusEffectComponent : Component
     ///     The amount of reagent to be injected.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public FixedPoint2 QuantityPerUpdate = 25;
+    public FixedPoint2 Amount = 25;
 
     /// <summary>
     /// The time between injections of the reagent.
@@ -38,5 +38,5 @@ public sealed partial class RepeatedInjectionStatusEffectComponent : Component
     /// </summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     [AutoNetworkedField, AutoPausedField]
-    public TimeSpan NextInjectinTime = TimeSpan.Zero;
+    public TimeSpan NextInjectionTime = TimeSpan.Zero;
 }
