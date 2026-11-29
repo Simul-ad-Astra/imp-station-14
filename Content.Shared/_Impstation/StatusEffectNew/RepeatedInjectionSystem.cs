@@ -22,12 +22,12 @@ public abstract class RepeatedInjectionSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<RepeatedInjectionStatusEffectComponent, StatusEffectAppliedEvent>(OnStatusEffectApplied);
+        SubscribeLocalEvent<RepeatedInjectionStatusEffectComponent, MapInitEvent>(OnMapInit);
     }
 
-    private void OnStatusEffectApplied(Entity<RepeatedInjectionStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
+    private void OnMapInit(Entity<RepeatedInjectionStatusEffectComponent> ent, ref MapInitEvent args)
     {
-        ent.Comp.NextInjectionTime = _timing.CurTime + ent.Comp.TimeBetweenInjections; // set the timing for the first injection after the status effect is applied
+        ent.Comp.NextInjectionTime = _timing.CurTime + ent.Comp.TimeBetweenInjections; // set the timing for the first injection on mapInit
         Dirty(ent); // sends the client the updated fields
     } // god I don't know what I'm doing lmao
 
@@ -50,9 +50,11 @@ public abstract class RepeatedInjectionSystem : EntitySystem
             if (!_solutionContainer.TryGetInjectableSolution(statusComp.AppliedTo.Value, out var injectableSolutionComp, out var injectSolution)) // get the target entity's solution to be injected into, if it doesn't have one:
                 continue; // skip this entity. this should never trigger if the entity has a bloodstream I think
 
-            Solution inject = new([new(repeatedInject.ReagentId, repeatedInject.Amount)]);
+            Solution inject = new([new(repeatedInject.ReagentId, repeatedInject.Amount)]); // make a new solution to be injected
 
-            _solutionContainer.Inject(statusComp.AppliedTo.Value, injectableSolutionComp.Value, inject);
+            _solutionContainer.Inject(statusComp.AppliedTo.Value, injectableSolutionComp.Value, inject); // inject the target entity with the solution that was just made
+
+            repeatedInject.NextInjectionTime = _timing.CurTime + repeatedInject.TimeBetweenInjections; // update the timer with the new time
         }
     }
 }
