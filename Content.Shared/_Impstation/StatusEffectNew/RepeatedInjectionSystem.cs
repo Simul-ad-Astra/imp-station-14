@@ -21,12 +21,12 @@ public abstract class RepeatedInjectionSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<RepeatedInjectionStatusEffectComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<RepeatedInjectionStatusEffectComponent, StatusEffectAppliedEvent>(OnStatusEffectApplied);
     }
 
-    private void OnMapInit(Entity<RepeatedInjectionStatusEffectComponent> ent, ref MapInitEvent args)
+    private void OnStatusEffectApplied(Entity<RepeatedInjectionStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
-        ent.Comp.NextInjectionTime = _timing.CurTime + ent.Comp.TimeBetweenInjections; // set the timing for the first injection after mapInit
+        ent.Comp.NextInjectionTime = _timing.CurTime + ent.Comp.TimeBetweenInjections; // set the timing for the first injection after the status effect is applied
         DirtyField(ent, ent.Comp, nameof(ent.Comp.NextInjectionTime)); // sends the client the updated field
     } // god I don't know what I'm doing lmao
 
@@ -37,6 +37,9 @@ public abstract class RepeatedInjectionSystem : EntitySystem
         var query = EntityQueryEnumerator<RepeatedInjectionStatusEffectComponent>(); // grab all entities with the component
         while (query.MoveNext(out var uid, out var repeatedInject)) // iterate over each entity
         {
+            if (repeatedInject.NextInjectionTime > _timing.CurTime) // only move on if enough time has passed
+                continue;
+
             if (!TryComp<BloodstreamComponent>(uid, out var bloodstreamComp)) // grab the entity's bloodstream comp, if it doesn't have it:
                 continue; // skip this entity
 
