@@ -30,7 +30,7 @@ public abstract class RepeatedInjectionSystem : EntitySystem
         DirtyField(ent, ent.Comp, nameof(ent.Comp.NextInjectionTime)); // sends the client the updated field
     } // god I don't know what I'm doing lmao
 
-    public override void Update(float frameTime)
+    public override void Update(float frameTime) // redo all this shit to differenciate the status effect entity from the target entity
     {
         base.Update(frameTime);
 
