@@ -190,6 +190,6 @@
   category: Traits
 - !type:ApplyStatusEffectSpecial
   statusEffects:
-    - StatusEffect #change this
+    - StatusEffectChronicIllness
   # components: #idk if it'll apply any components at all. delete this line if not.
   cost: -5

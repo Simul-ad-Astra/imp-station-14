@@ -17,4 +17,15 @@
 - type: entity
   parent: BloodstreamStatusEffectBase
   id: StatusEffectReagentInjectBase
-  components: #fill this in
+  components:
+  - type: RepeatedInjectionStatusEffect
+
+# used for the chronic illness trait
+- type: entity
+  parent: StatusEffectReagentInjectBase
+  id: StatusEffectChronicIllness
+  components:
+  - type: RepeatedInjectionStatusEffect
+    reagentId: Toxin #change this
+    amount: 1 #change this
+    timeBetweenInjections: 1 #change this
