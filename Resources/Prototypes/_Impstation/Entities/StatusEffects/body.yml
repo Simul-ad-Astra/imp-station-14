@@ -27,5 +27,5 @@
   components:
   - type: RepeatedInjectionStatusEffect
     reagentId: Toxin #change this
-    amount: 1 #change this
-    timeBetweenInjections: 1 #change this
+    amount: 10 #change this
+    timeBetweenInjections: 10 #change this

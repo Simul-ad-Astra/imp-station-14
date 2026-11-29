@@ -28,7 +28,7 @@ public abstract class RepeatedInjectionSystem : EntitySystem
     private void OnStatusEffectApplied(Entity<RepeatedInjectionStatusEffectComponent> ent, ref StatusEffectAppliedEvent args)
     {
         ent.Comp.NextInjectionTime = _timing.CurTime + ent.Comp.TimeBetweenInjections; // set the timing for the first injection after the status effect is applied
-        DirtyField(ent, ent.Comp, nameof(ent.Comp.NextInjectionTime)); // sends the client the updated field
+        Dirty(ent); // sends the client the updated fields
     } // god I don't know what I'm doing lmao
 
     public override void Update(float frameTime) // redo all this shit to differenciate the status effect entity from the target entity

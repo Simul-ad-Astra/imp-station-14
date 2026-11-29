@@ -188,7 +188,8 @@
   description: trait-chronic-illness-desc
   traitGear: PillCanisterTraitChronicIllness
   category: Traits
-- !type:ApplyStatusEffectSpecial
+  specials:
+  - !type:ApplyStatusEffectSpecial
   statusEffects:
     - StatusEffectChronicIllness
   # components: #idk if it'll apply any components at all. delete this line if not.
