@@ -124,3 +124,61 @@
   group: Toxins
   flavor: alcohol # change this
   color: "#c1c7d3"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.1 # test if this is a good number
+      effects: # effects are ordered by reagent threshold needed to activate
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 1 # idk if this is the right value
+      - !type:Emote
+        emote: Cough
+        showInChat: false
+        showInGuidebook: true
+        probability: 0.33
+      - !type:PopupMessage # weaker popup message
+        type: Local
+        visualType: Large
+        messages: [ "chronotoxin-effect-weak" ]
+        probability: 0.33 # test if this is a good number
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          max: 20 # max, not min
+      - !type:Jitter
+        conditions:
+        - !type:ReagentCondition
+          reagent: Vestine
+          min: 20
+      - !type:PopupMessage # stronger popup message
+        type: Local
+        visualType: Large
+        messages: [ "chronotoxin-effect-strong" ]
+        probability: 0.33 # test if this is a good number
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 20
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 0.8
+        sprintSpeedModifier: 0.8
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 25 # test if these are good numbers
+          max: 35
+      - !type:Vomit
+        probability: 0.2 # test if this is a good number
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 25 # test if this is a good number
+      - !type:MovementSpeedModifier
+        walkSpeedModifier: 0.5
+        sprintSpeedModifier: 0.5
+        conditions:
+        - !type:ReagentCondition
+          reagent: Chronotoxin
+          min: 35 # test if this is a good number
+
