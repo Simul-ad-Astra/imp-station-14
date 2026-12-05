@@ -8,4 +8,4 @@ reagent-name-methanol = methanol
 reagent-desc-methanol = A simple alcohol, often used as an additive to fuel alcohol to discourage consumption.
 
 reagent-name-chrono-toxin = chronotoxin
-reagent-desc-chrono-toxin = An extremely potent toxin that is often formed as a by-product from harnessing Bluespace
+reagent-desc-chrono-toxin = A highly potent toxin that can build up in the body after chronic bluespace exposure.
