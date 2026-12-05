@@ -6,3 +6,6 @@ reagent-desc-ethanotoxin = A medicinal venom from the jaw of an Allulalo. Contai
 
 reagent-name-methanol = methanol
 reagent-desc-methanol = A simple alcohol, often used as an additive to fuel alcohol to discourage consumption.
+
+reagent-name-chrono-toxin = chronotoxin
+reagent-desc-chrono-toxin = An extremely potent toxin that is often formed as a by-product from harnessing Bluespace

@@ -115,3 +115,12 @@
         - !type:MetabolizerTypeCondition
           type: [ Allulalo, Vox ]
           inverted: true
+
+# for the Chronic Illness trait, but if you really wanna use it for other things, go ahead. what do I care. sticks my hands in my pockets and kicks a pebble.
+- type: reagent
+  id: Chronotoxin
+  name: reagent-name-chrono-toxin
+  desc: reagent-desc-chrono-toxin
+  group: Toxins
+  flavor: alcohol # change this
+  color: "#c1c7d3"
