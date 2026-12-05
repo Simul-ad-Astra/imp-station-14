@@ -122,7 +122,7 @@
   name: reagent-name-chrono-toxin
   desc: reagent-desc-chrono-toxin
   group: Toxins
-  flavor: alcohol # change this
+  flavor: spacetimeattack
   color: "#c1c7d3"
   metabolisms:
     Poison:

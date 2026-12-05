@@ -140,3 +140,5 @@ flavor-complex-magic = like your head is swirling and spinning
 flavor-complex-blind = like your vision is fading
 
 flavor-complex-vanilla-cafe-latte = like a creamy vanilla morning
+
+flavor-complex-chronotoxin = like spacetime itself is attacking you

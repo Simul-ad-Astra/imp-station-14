@@ -608,3 +608,8 @@
   id: hardtack
   flavorType: Complex
   description: flavor-complex-hardtack
+
+- type: flavour
+  id: spacetimeattack
+  flavorType: Complex
+  description: flavor-complex-chronotoxin
