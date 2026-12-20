@@ -1,6 +1,6 @@
 # Command
 highlights-captain = Captain, "Cap", Command
-#imp edit removes service from hop wordlist
+# imp edit removes service from hop wordlist
 highlights-head-of-personnel = Head Of Personnel, "HoP", Command
 highlights-chief-engineer = Chief Engineer, "CE", Engineering, Engineer, "Engi", Command
 highlights-chief-medical-officer = Chief Medical Officer, "CMO", MedBay, "Med", Command
@@ -51,7 +51,8 @@ highlights-lawyer = Lawyer, Attorney
 highlights-librarian = Librarian, Library
 highlights-mime = Mime
 highlights-passenger = Passenger
-highlights-service-worker = Service Worker
+highlights-service-worker = Service Attendant, Service Worker
+# imp edit service worker
 
 # Station-specific
 highlights-reporter = Reporter, Journalist

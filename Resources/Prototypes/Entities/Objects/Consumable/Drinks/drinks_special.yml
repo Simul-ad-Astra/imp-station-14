@@ -131,9 +131,11 @@
       Steel: 50
   - type: Shakeable
   - type: ReactionMixer
-    mixOnInteract: false
+    mixerType: None
     reactionTypes:
     - Shake
+  - type: StealTarget #imp
+    stealGroup: DrinkShaker
 
 - type: entity
   parent: DrinkShaker

@@ -4,7 +4,7 @@
   effects:
   - !type:SpeciesLoadoutEffect
     species:
-    - SlimePerson
+#   - SlimePerson # imp edit, they have their own special box
     - Vox
 
 - type: loadoutEffectGroup
@@ -20,12 +20,10 @@
     - Reptilian
     - Vulpkanin
     # imp below
-    - Decapoid # ??? beck ???
     - Gray
     - Gastropoid
     - Thaven
     - Allulalo
-    - Anomalocarid
 
 - type: loadoutEffectGroup
   id: EffectSpeciesVox
@@ -85,7 +83,7 @@
     - Reptilian
     - Vulpkanin
     # imp below
-    - Decapoid
+    - Allulalo
     - Gray
     - Gastropoid
     - Thaven
